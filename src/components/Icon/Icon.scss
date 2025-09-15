@@ -1,0 +1,12 @@
+.icon {
+  --iconSize: #{fluid-to-laptop(48, 37)};
+
+  @include square(var(--iconSize));
+
+  display: inline-block;
+
+  & svg {
+    width: 100%; /* Занимает всю ширину иконки */
+    height: 100%; /* Занимает всю высоту иконки */
+  }
+}

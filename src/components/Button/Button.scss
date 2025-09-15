@@ -1,0 +1,120 @@
+.button {
+  @include flex-center(true);
+
+  column-gap: 12px;
+  padding: fluid-to-laptop(18, 14) fluid-to-laptop(42, 20);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 136%;
+  letter-spacing: -0.18px;
+  color: var(--color-white);
+  background-color: var(--color-red-45);
+  border: none;
+  user-select: none;
+  cursor: pointer;
+
+
+  @include hover {
+    color: var(--color-white);
+    background-color: var(--color-red-60);
+  }
+
+  &:active {
+    scale: 1.05;
+  }
+
+  &:disabled {
+    color: var(--color-gray-60);
+    background-color: var(--color-black-06);
+    pointer-events: none;
+  }
+
+  &:has(.button__icon:only-child) {
+    @include square(fluid-to-laptop(56, 44));
+
+    padding: 0;
+  }
+
+  &--transparent {
+    background-color: transparent;
+
+    &:has(.button__icon:only-child) {
+      @include square(44px);
+
+      .button__icon {
+        --iconSize: #{fluid-to-laptop(34, 24)};
+      }
+    }
+  }
+
+  /* &--black-10 {
+     background-color: var(--color-black-10);
+     border: var(--border);
+   }*/
+
+  &--accent {
+    background-color: var(--color-bg-orang);
+
+    @include hover {
+      background-color: var(--color-bg);
+    }
+  }
+
+  &--yellow {
+    background-color: var(--color-bg-yellow);
+    color: var(--General-Text-main);
+
+    @include hover {
+      background-color: var(--color-bg);
+      color: var(--General-Text-dark-main);
+    }
+  }
+  &--dark {
+    background-color: var(--color-bg);
+    @include hover {
+      background-color: var(--color-bg-orang);
+    }
+
+    &.hover--light{
+      @include hover {
+        background-color: var(--color-white);
+        color: var(--General-Text-main);
+      }
+    }
+  }
+
+  &--light {
+    background-color: var(--color-white);
+    color: var(--General-Text-main);
+    @include hover {
+      background-color: var(--color-bg);
+    }
+
+  }
+
+  &--link {
+    padding: 0;
+    color: var(--General-Text-main);
+
+    @include hover {
+      color: var(--color-bg-orang);
+    }
+  }
+
+  &--category {
+    color: var(--General-Text-main);
+    border: 2px solid var(--color-bg-orang);
+    width: -webkit-fill-available;
+    padding: 22px 30px;
+
+    @include tablet{
+      @include hover{
+        background-color: var(--color-bg-orang);
+      }
+    }
+
+    & .icon {
+      --iconSize: #{fluid(24, 20)};
+    }
+  }
+}

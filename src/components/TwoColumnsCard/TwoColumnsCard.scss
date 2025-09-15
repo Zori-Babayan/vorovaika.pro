@@ -1,0 +1,96 @@
+.two-columns-card {
+  display: grid;
+  align-content: space-between;
+  row-gap: fluid(24, 20);
+  padding: fluid(96, 15);
+  height: 100%;
+  background-color: var(--color-light);
+  min-height: max-content;
+  @include mobile-s {
+    justify-items: center;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: fluid(16, 10);
+  }
+
+  &__title {
+    font-family: var(--font-family-onest);
+    font-weight: 800;
+    line-height: 110%; /* 39.6px */
+    letter-spacing: -0.72px;
+    text-transform: uppercase;
+    color: var(--General-Text-main);
+    max-width: 650px;
+
+    @include mobile-s {
+      @include fluid-text(30, 18);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(16, 10);
+    padding-left: 25px;
+  }
+
+  &__item {
+    @include fluid-text(20, 16);
+
+    list-style-type: decimal;
+    line-height: 120%;
+    letter-spacing: -0.2px;
+
+    &::marker {
+      font-weight: 700;
+    }
+
+    & span {
+      font-weight: 700;
+    }
+  }
+
+  &__button {
+    width: 315px;
+    margin-top: fluid(70, 50);
+
+    & .button__label {
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: -0.17px;
+
+      @include mobile-s {
+        font-size: fluid(17, 16);
+      }
+    }
+
+    @include mobile-s {
+      width: 80%;
+      padding:20px fluid(20, 5) ;
+    }
+  }
+
+
+  &.dark {
+    background-color: var(--color-bg-kozmos);
+
+    .two-columns-card {
+      &__title {
+        color: var(--General-Text-dark-main);
+      }
+
+      &__list {
+        color: var(--General-Text-dark-main);
+      }
+    }
+
+    & .button {
+      &__label {
+        font-weight: 600;
+      }
+    }
+  }
+}

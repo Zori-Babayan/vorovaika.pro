@@ -1,0 +1,27 @@
+.principle {
+  row-gap: 0 !important;
+
+  & .grid {
+    gap: 1px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    &__item {
+      width: fluid-to-laptop(566, 550);
+
+      @include mobile {
+        width: fluid(550, 400);
+      }
+      @include mobile-s {
+        width: fluid(440, 280);
+      }
+    }
+  }
+
+  &.yellow {
+    background-color: var(--color-bg-yellow);
+    box-shadow: 0 0 0 100vmax var(--color-bg-yellow); /* Растягивает "фон" */
+    clip-path: inset(0 -100vmax); /* Обрезает лишнее */
+  }
+}

@@ -1,0 +1,125 @@
+.review {
+  padding-inline: 0;
+  display: block;
+  padding-block: 0;
+  max-width: 100%;
+
+  & .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &__title {
+      text-transform: uppercase;
+      padding-bottom: 40px;
+      padding-inline: 85px;
+      font-size: fluid(36, 22);
+    }
+
+    &.dark {
+      background-color: var(--color-bg-kozmos);
+      padding-inline: 24px;
+    }
+
+    .slider__swiper {
+      margin: 0 fluid-to-laptop(80, 54);
+
+      @include mobile {
+        margin: 0 fluid(50, 20);
+      }
+
+      @include mobile-s {
+        margin: 0 fluid(15, 10);
+      }
+    }
+
+    .slider__navigation {
+      position: absolute;
+      top: 40%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      width: -webkit-fill-available;
+      z-index: 10;
+
+      @include mobile {
+        @include visually-hidden;
+      }
+
+      .slider-navigation__arrow-button {
+        background-color: var(--color-bg-white);
+
+        .button__icon {
+          width: 40px;
+          height: 40px;
+        }
+
+        svg {
+          fill: var(--General-Text-main);
+        }
+      }
+    }
+  }
+
+  & .left,
+  & .right {
+    height: 100%;
+    padding-top: fluid(100, 40);
+    padding-bottom: fluid(144, 60);
+  }
+
+  & .right {
+
+    &__title {
+      text-transform: uppercase;
+      padding-bottom: 40px;
+      padding-inline: 85px;
+      font-size: fluid(36, 22);
+      color: var(--General-Text-main);
+    }
+
+    .clients-card {
+      display: flex;
+      min-width: 210px;
+      max-width: 420px;
+      padding: 24px 12px;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      flex: 1 0 0;
+      border: 0.5px solid var(--General-Stroke-super-light, #E8E2DF);
+      background: var(--color-white);
+
+      &__list {
+        --column: 3;
+
+        display: grid;
+        grid-template-columns: repeat(var(--column), 1fr);
+        padding-inline: fluid(96, 30);
+
+        @include laptop {
+          --column: 2;
+        }
+
+        @include mobile-s {
+          --column: 1;
+        }
+      }
+
+      &__title {
+        color: var(--General-Text-main);
+      }
+    }
+  }
+
+  & .grid {
+    gap: 0;
+
+
+    @include tablet {
+      --gridColumns: 1;
+    }
+  }
+}

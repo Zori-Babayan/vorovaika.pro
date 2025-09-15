@@ -1,0 +1,233 @@
+.footer {
+  background-color: var(--color-bg);
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    padding-top: fluid(72, 40);
+    column-gap: 10px;
+
+    @include mobile {
+      flex-direction: column;
+      row-gap: 20px;
+    }
+
+    &-logo {
+      display: flex;
+      width: 240px;
+      min-width: 240px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: fluid(22, 18);;
+
+      & .logo {
+        min-width: 140px;
+      }
+
+      @include mobile {
+        align-items: center;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      @include mobile-s {
+        flex-direction: column;
+      }
+
+      &--title {
+        color: var(--color-menu-item);
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 120%;
+        letter-spacing: -0.15px;
+
+        @include mobile {
+          text-align: end;
+        }
+        @include mobile-s {
+          text-align: center;
+        }
+      }
+    }
+
+    &-title {
+      font-size: fluid(29, 20);
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--color-bg-orang);
+      line-height: 110%; /* 31.9px */
+      letter-spacing: -0.29px;
+    }
+
+    &-contact {
+      display: flex;
+      min-width: 240px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+
+      @include mobile {
+        align-items: center;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      &--info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+
+        @include mobile {
+          align-items: center
+        }
+      }
+
+      &--phone {
+        padding: 0;
+        font-weight: 500;
+      }
+
+      &--work {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 109%;
+        letter-spacing: -0.32px;
+      }
+    }
+
+    &-soc1als {
+      & .icon {
+        --iconSize: 40px;
+      }
+
+      & svg {
+        background-color: var(--color-bg-orang);
+        border-radius: 50%;
+        padding: 7px;
+        width: 100%; /* Занимает всю ширину иконки */
+        height: 100%; /* Занимает всю высоту иконки */
+      }
+    }
+  }
+
+  &__menu {
+    --footerMenuColumns: 4;
+
+    display: grid;
+    grid-template-columns: repeat(var(--footerMenuColumns), 1fr);
+    gap: 30px fluid(30, 10);
+    padding-block: fluid(72, 50);
+
+    @include tablet {
+      --footerMenuColumns: 3;
+    }
+
+
+    @include mobile {
+      --footerMenuColumns: 2;
+    }
+    @include mobile-s {
+      --footerMenuColumns: 1;
+    }
+
+    &-column {
+      display: flex;
+      flex-direction: column;
+      align-content: start;
+      row-gap: fluid(24, 16);
+      max-width: 240px;
+      width: max-content;
+      color: var(--color-menu-item);
+
+      @include mobile-s {
+        max-width: 200px;
+      }
+    }
+
+    &-title {
+      text-transform: uppercase;
+      font-weight: 600;
+      padding-bottom: fluid(16, 10);
+      border-bottom: 1px solid var(--General-Stroke-main);
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      row-gap: fluid(30, 18);
+      font-size: fluid(18, 16);
+    }
+
+    &-link {
+      display: flex;
+      column-gap: 12px;
+      align-items: center;
+      & span{
+        line-height: 110%; /* 19.8px */
+        letter-spacing: -0.18px;
+        &:first-child {
+          font-size: fluid(36, 22);
+          font-weight: 500;
+          line-height: 90%; /* 32.4px */
+          letter-spacing: -0.72px;
+        }
+      }
+    }
+  }
+
+  &__extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 16px;
+    font-size: 15px;
+    max-width: 1440px;
+    margin: auto;
+    padding-top: 5px;
+    padding-bottom: 13px;
+    color: var(--General-Stroke-main);
+    border-top: 1px solid var(--General-Stroke-main, #7A6D67);
+
+    @include mobile {
+      flex-direction: column;
+      row-gap: 10px;
+    }
+  }
+
+  &__slogan {
+    max-width: 250px;
+    line-height: 120%;
+    letter-spacing: -0.15px;
+    @include fluid-text(15, 13);
+
+    @include mobile {
+      text-align: center;
+    }
+  }
+
+  &__coopyriting {
+    & span {
+      font-weight: 700;
+      padding-left: 10px;
+    }
+  }
+
+  &__developer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 120%;
+    letter-spacing: -0.15px;
+
+    @include mobile {
+      align-items: center;
+    }
+  }
+}

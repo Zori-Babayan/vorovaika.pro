@@ -1,0 +1,62 @@
+.tab {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: fluid(18, 10);
+
+  &__headers {
+    display: flex;
+  }
+
+  &__button {
+    color: var(--General-Text-dark);
+    padding: 10px 28px;
+    text-transform: capitalize;
+    font-size: fluid(18, 14);
+    font-weight: 500;
+    border: 1px solid var(--General-Stroke-light);
+    background: var(--General-Bg-hovered);
+    width: -webkit-fill-available;
+
+    @include mobile-s{
+      padding: 10px fluid(28, 10);
+    }
+
+    &.active {
+      color: var(--General-Text-main);
+      background: var(--General-Bg-white, #FFFEFC);
+    }
+  }
+
+  &__content {
+    & table {
+      border-collapse: collapse;
+      width: 100%;
+
+      & tr {
+        color: var(--General-Text-main);
+        font-weight: 500;
+        font-size: fluid(23, 16);
+        padding-block: 12px;
+
+        &:nth-child(even) {
+          background-color: var(--General-Bg-hovered); /* Серый для четных строк */
+        }
+
+        & td:nth-child(1) {
+          padding: 3px 0 3px 12px;
+        }
+
+        & td:nth-child(2) {
+          text-align: end;
+          padding: 3px 12px 3px 0;
+        }
+      }
+    }
+  }
+
+  &__panel {
+    height: 243px;
+    overflow: auto;
+  }
+}

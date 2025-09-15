@@ -1,0 +1,9 @@
+.devices{
+  row-gap: 0 !important;
+
+  &.yellow{
+    background-color: var(--color-bg-yellow);
+    box-shadow: 0 0 0 100vmax  var(--color-bg-yellow); /* Растягивает "фон" */
+    clip-path: inset(0 -100vmax); /* Обрезает лишнее */
+  }
+}

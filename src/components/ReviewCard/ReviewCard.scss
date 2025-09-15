@@ -1,0 +1,212 @@
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  row-gap: 24px;
+  padding: 12px;
+  min-height: 324px;
+  max-width: 255px;
+  background-color: var(--color-white);
+  transition: height 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+
+
+  @include tablet-above {
+    /*@include hover {
+      color: var(--color-white);
+      background-color: var(--color-bg);
+      transform: scale(1.03);
+      @include laptop{
+        height: fluid(960, 920);
+      }
+
+      .review-card__mass--number,
+      .review-card__mass {
+        color: var(--General-Text-dark-main);
+      }
+      .review-card__tags {
+        background: var(--color-bg-kozmos);
+
+        & span {
+          border: 1px solid var(--General-Stroke-main, #7A6D67);
+        }
+      }
+
+      .review-card__title {
+        color: var(--General-Text-main);
+        background-color: var(--color-white);
+        font-weight: 500;
+      }
+
+      .tab__button {
+        color: var(--color-menu-item);
+        background: var(--color-bg-kozmos);
+        border: 1px solid var(--General-Stroke-main, #7A6D67);
+
+        @include hover {
+          color: var(--General-Text-dark-main);
+          background: var(--color-bg);
+        }
+
+        &.active {
+          color: var(--General-Text-dark-main);
+          background: var(--color-bg);
+        }
+      }
+
+      .tab__content table tr {
+        font-weight: 400;
+        color: var(--General-Text-dark-main);
+
+        &:nth-child(even) {
+          background: var(--color-bg-kozmos);
+        }
+      }
+
+      .review-card__button {
+        color: var(--General-Text-dark-main);
+        background-color: var(--color-bg-orang);
+      }
+
+      .review-card__price--item {
+        background: var(--General-Bg-black);
+
+        &:nth-child(2) {
+          background: var(--General-Bg-hovered);
+          color: var(--General-Text-main);
+        }
+      }
+    }*/
+  }
+
+  @include mobile {
+  }
+
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+  }
+
+  &__images {
+    position: relative;
+  }
+
+  &__image {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 50%;
+
+    @include laptop {
+    }
+  }
+
+
+  &__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__mass {
+    color: var(--General-Text-main);
+
+    &--number {
+      color: var(--General-Text-main);
+      font-size: fluid(91, 60);
+      font-weight: 600;
+      line-height: 80%; /* 72.8px */
+      letter-spacing: -1.82px;
+    }
+
+    &--string {
+      font-size: fluid(40, 18);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 90%; /* 36px */
+      letter-spacing: -0.4px;
+      display: inline-block;
+
+      &::after {
+        content: "тонн";
+        display: block;
+      }
+    }
+  }
+
+  &__tags {
+    @include fluid-text(17, 14);
+
+    text-align: end;
+    width: fluid-to-laptop(130, 100);
+    line-height: 115%; /* 19.55px */
+    letter-spacing: -0.17px;
+    color: var(--General-Text-light)
+  }
+
+  &__title {
+    display: flex;
+    font-weight: 500;
+    color: var(--General-Text-main);
+    //background-color: var(--color-bg);
+    max-width: 180px;
+    font-size: fluid(25, 18);
+    line-height: 110%; /* 29.7px */
+    letter-spacing: -1.08px;
+  }
+
+  &__body {
+    font-size: 14px;
+    max-width: 200px;
+    line-height: 115%; /* 16.1px */
+    letter-spacing: -0.14px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__price {
+    &--list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+    }
+
+    &--item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px 2px 12px;
+      background: var(--General-Bg-hovered);
+      color: var(--General-Text-dark);
+
+      &:first-child {
+        color: var(--General-Text-dark-main);
+        background: var(--color-bg-kozmos);
+      }
+
+      &-title {
+        display: flex;
+        align-items: center;
+        font-size: fluid(23, 14);
+        font-weight: 400;
+      }
+
+      &-price {
+        font-size: fluid(27, 16);
+        font-weight: 500;
+      }
+    }
+  }
+
+}

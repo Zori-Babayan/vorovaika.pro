@@ -1,0 +1,136 @@
+.principle-card {
+  position: relative;
+  display: flex;
+  column-gap: fluid(20, 10);
+  padding: fluid(24, 15);
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-bg-yellow);
+
+  &__inner {
+    @include fluid-text(150, 100);
+
+    font-family: var(--font-family-onest);
+    font-weight: 600;
+    line-height: 80%; /* 126.4px */
+    letter-spacing: -3.16px;
+    color: var(--Acc-Bg-second-super-dark);
+    min-width: 80px;
+    text-align: center;
+
+    @include mobile-s {
+      min-width: 40px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include mobile-s {
+      justify-content: flex-start;
+      row-gap: fluid(10);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: fluid(16, 10);
+  }
+
+  &__title {
+    text-transform: uppercase;
+    font-size: fluid(28, 17);
+    color: var(--General-Text-main);
+
+    @include laptop {
+      font-size: fluid(25, 10);
+    }
+
+    @include tablet {
+      font-size: fluid(28, 17);
+    }
+
+    @include mobile-s {
+      font-size: fluid(18, 15);
+    }
+  }
+
+  &__description {
+    color: var(--General-Text-main);
+    font-weight: 400;
+    line-height: 120%; /* 24px */
+    letter-spacing: -0.2px;
+    max-width: 370px;
+    font-size: fluid(19, 15);
+
+    @include mobile {
+      max-width: fluid(370, 280);
+    }
+  }
+
+  &__progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: fluid(20, 18);
+
+    @include mobile {
+      padding: fluid(10);
+    }
+
+    @include mobile-s {
+      left: 0;
+      right: auto;
+      padding: fluid(5, 5);
+    }
+
+    & svg {
+      & path:nth-child(2) {
+        fill: var(--color-light);
+      }
+    }
+  }
+}
+
+.circle-quarters {
+  --size: 32px;
+  --c1: var(--color-light); // сектор 1 (левый верхний)
+  --c2: var(--General-Text-main); // сектор 2 (левый нижний)
+  --c3: var(--General-Text-main); // сектор 3 (правый нижний)
+  --c4: var(--color-bg-yellow); // сектор 4 (правый верхний, всегда жёлтый)
+
+  @include mobile {
+    --size: 25px;
+  }
+
+  @include mobile-s{
+    --size: 22px;
+  }
+  &[data-progress="2"] {
+    --c3: var(--color-light);
+  }
+
+  &[data-progress="3"] {
+    --c2: var(--color-light);
+    --c3: var(--color-light);
+  }
+
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: conic-gradient(
+                  var(--c4) 0deg 90deg, // 1
+                  var(--c2) 90deg 180deg, // 2
+                  var(--c3) 180deg 270deg, // 3
+                  var(--c1) 270deg 360deg // 4
+  );
+
+
+  mask: radial-gradient(circle, transparent 60%, black 61%);
+  -webkit-mask: radial-gradient(circle, transparent 28%, black 30%);
+}
+
+

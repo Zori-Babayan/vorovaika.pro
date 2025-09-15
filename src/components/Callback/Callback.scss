@@ -1,0 +1,37 @@
+.callback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 35px;
+  max-width: 1300px;
+  border-top: 1px solid var(--General-Stroke-main);
+  border-bottom: 1px solid var(--General-Stroke-main);
+  padding-block: fluid(90, 60);
+margin-block: fluid(90, 60);
+  &__description {
+    text-align: center;
+    max-width: 900px;
+    font-weight: 400;
+    line-height: 112%; /* 26.88px */
+    letter-spacing: -0.48px;
+    color: var(--General-Text-main);
+  }
+
+  &__button {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+
+    & button {
+      width: 100%;
+      padding: 24px 42px;
+
+      & span {
+        font-weight: 600;
+        line-height: 136%; /* 24.48px */
+        letter-spacing: -0.18px;
+      }
+    }
+  }
+}
+

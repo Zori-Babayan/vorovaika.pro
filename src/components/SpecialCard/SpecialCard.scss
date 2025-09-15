@@ -1,0 +1,66 @@
+.special-card {
+  display: grid;
+  row-gap: fluid(32, 20);
+  padding: fluid(56,20) fluid(60,15) fluid(64,20) fluid(60,15);
+  height: 100%;
+  background-color: var(--color-bg-yellow);
+
+
+  &--orange {
+    background-color: var(--color-bg-orang);
+
+    & .special-card__percent{
+      color: var(--General-Text-main);
+    }
+    & .special-card__title{
+      color: var(--General-Text-main);
+    }
+
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: fluid(16, 10);
+  }
+
+  &__percent {
+    @include fluid-text(72, 40);
+    font-weight: 600;
+    line-height: 80%; /* 60.8px */
+    color: var(--color-light);
+
+  }
+
+  &__title {
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    letter-spacing: -0.29px;
+    line-height: 110%; /* 31.9px */
+    font-size: fluid(29, 17);
+    color: var(--color-light);
+
+    @include laptop {
+      font-size: fluid(25, 10);
+    }
+
+    @include tablet {
+      font-size: fluid(28, 17);
+    }
+
+    @include mobile-s {
+      font-size: fluid(18, 15);
+    }
+  }
+
+  &__button {
+    padding: fluid(23, 10) fluid(32, 5);
+
+    & .icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

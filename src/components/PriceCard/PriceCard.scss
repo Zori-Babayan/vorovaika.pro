@@ -1,0 +1,46 @@
+.price-card {
+  display: flex;
+  justify-content: space-between;
+  row-gap: fluid(12, 10);
+  padding: 14px 12px fluid(48, 35);
+  background: linear-gradient(to right, transparent 15px, black 20px, black calc(100% - 20px), transparent calc(100% - 15px)) top / 100% 1px no-repeat;
+  height: 100%;
+
+  @include mobile-s{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: fluid(16, 10);
+  }
+
+  &__title {
+    @include fluid-text(40, 25);
+    line-height: 90%; /* 32.4px */
+    letter-spacing: -0.72px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--General-Text-main);
+  }
+
+  &__description {
+    display: flex;
+    align-items: center;
+    column-gap: 15px;
+    color: var(--General-Text-main);
+    @include fluid-text(36, 22);
+    font-weight: 600;
+    line-height: 90%;
+    letter-spacing: -0.72px;
+
+    & svg{
+      @include mobile{
+        width: fluid(56, 38);
+      }
+    }
+  }
+
+}

@@ -1,0 +1,38 @@
+.device-card {
+  display: grid;
+  row-gap: fluid(12, 10);
+  padding: fluid(35, 24);
+  border: var(--border);
+  height: 100%;
+  background-color: var(--color-bg);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    column-gap: fluid(16, 10);
+  }
+
+  &__title {
+    text-transform: uppercase;
+    font-size: fluid(36, 20);
+    line-height: 110%; /* 39.6px */
+    letter-spacing: -0.72px;
+
+    /*@include laptop {
+      font-size: fluid(25, 10);
+    }
+
+    @include tablet {
+      font-size: fluid(28, 17);
+    }
+
+    */
+  }
+
+  &__description {
+    color: var(--color-white);
+    font-weight: 400;
+    line-height: 120%; /* 24px */
+    letter-spacing: -0.2px;
+  }
+}

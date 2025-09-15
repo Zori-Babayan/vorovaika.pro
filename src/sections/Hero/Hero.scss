@@ -1,0 +1,63 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: var(--section-padding-y);
+  text-align: center;
+
+  @include mobile {
+    min-height: 639px;
+  }
+
+  &__pano {
+    @include flex-center;
+
+    flex-grow: 1;
+    padding-top: fluid(195, 150);
+    padding-bottom: fluid(131, 50);
+    background-repeat: no-repeat;
+    background: linear-gradient(0deg, rgba(255, 104, 3, 0.09) 34.6%, rgba(255, 254, 252, 0.21) 76.78%), linear-gradient(180deg, rgba(255, 198, 140, 0.00) 45.82%, rgba(203, 119, 35, 0.17) 60.36%, rgba(65, 38, 11, 0.41) 80.49%), url("../../assets/images/hero/bg.png") lightgray 50% / cover no-repeat;
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 72px;
+      backdrop-filter: blur(4.5px);
+      background: var(--general-bg-5-light);
+
+    }
+
+    &-info {
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 37px;
+    }
+  }
+
+  &__button {
+    padding: 21px 32px;
+    background-color: var(--color-bg-orang);
+    border-radius: 0;
+    margin-bottom: 36px;
+
+    @include hover {
+      background-color: var(--color-bg);
+    }
+  }
+
+  &__title {
+    max-width: 1000px;
+    color: var(--General-Text-main);
+    letter-spacing: 0.72px;
+    line-height: 105%;
+  }
+
+  &__description {
+    font-weight: 600;
+    color: var(--General-Text-main);
+  }
+
+}

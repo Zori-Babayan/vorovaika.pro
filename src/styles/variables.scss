@@ -1,0 +1,52 @@
+:root {
+  --color-white: #FFFCF7;
+  --color-light: #FCF6F0;
+  --color-black: #000000;
+  --color-menu-item: #E5E0DA;
+  --color-bg: #332B24;
+  --color-bg-orang: #FF700A;
+  --color-bg-yellow: #FFA303;
+  --color-bg-kozmos: #66584D;
+  --color-bg-white: #fffefc;
+  --Acc-Bg-second-super-dark: #D97F00;
+
+  --General-Text-dark: #7A7269;
+  --General-Bg-hovered: #F2EEE9;
+  --General-Bg-black: #2B241D;
+  --General-Stroke-main: #7A6D67;
+  --General-Stroke-light: #E8E0DC;
+  --General-Text-main: #1F1307;
+  --General-Text-dark-main: #FCF5ED;
+  --General-Text-light: #8F877E;
+  --general-bg-5-light: #FFFDFB0C;
+  --General-Stroke-super-light: #E8E2DF;
+
+  --border: var(--border-width-s) solid var(--General-Text-main);
+
+  --border-width-l: 4px;
+  --border-width-m: 3px;
+  --border-width-s: 1px;
+
+  --border-radius-l: 12px;
+  --border-radius-m: 10px;
+  --border-radius-s: 8px;
+  --border-radius-xs: 6px;
+  --border-radius-xxs: 5px;
+  --border-radius-xxxs: 4px;
+
+  --font-family-base: "Golos", sans-serif;
+  --font-family-title: "Druk Wide", sans-serif;
+  --font-family-onest: "Onest", sans-serif;
+
+  --container-width: #{fluid-to-laptop(
+    $container-desktop-width,
+    $container-laptop-width
+  )};
+
+  --container-padding-x: 16px;
+
+  --section-padding-y: #{fluid(60, 20)};
+
+  --transition-duration: 0.2s;
+  --transition-duration-longer: 0.4s;
+}

@@ -1,0 +1,19 @@
+.two-columns{
+  padding-inline: 0;
+  display: block;
+  padding-block: 0;
+  max-width: 100%;
+  & .left,
+  & .right{
+    height: 100%;
+  }
+
+  & .grid{
+    gap: 0;
+
+
+    @include tablet {
+      --gridColumns: 1;
+    }
+  }
+}

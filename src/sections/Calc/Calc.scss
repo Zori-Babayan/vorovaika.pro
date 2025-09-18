@@ -3,8 +3,62 @@
   max-width: 100%;
   padding-top: 100px;
 
-  &__form{
-    background-color: #8F877E;
+  &__form {
+    background: var(--color-bg);
+    max-width: 1200px;
+    margin: 0 auto;
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      row-gap: 15px;
+    }
+
+   @include mobile-above{
+     & .select {
+       border-left: var(--border-field);
+
+       &:nth-child(odd) {
+         border-bottom: var(--border-field);
+       }
+
+       &:nth-child(even) {
+         border-bottom: var(--border-field);
+       }
+
+       &:first-child {
+         border-top: var(--border-field);
+       }
+     }
+   }
+
+    &-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: fluid(20, 15);
+      background: var(--color-bg);
+      padding-top: fluid(25, 20);
+    }
+
+    &-agreement {
+      display: flex;
+      flex-direction: row;
+      column-gap: 10px;
+
+      & .checkbox__label{
+        color: var(--color-white);
+      }
+    }
+
+    &-submit {
+      width: 100%;
+
+      @include hover {
+        color: inherit;
+        background-color: var(--color-bg-white);
+      }
+    }
   }
 
   & .section {
@@ -40,6 +94,9 @@
       line-height: 120%; /* 24px */
       letter-spacing: -0.2px;
       color: var(--color-menu-item);
+    }
+
+    &__body{
     }
   }
 }

@@ -1,14 +1,14 @@
 .principle-card {
   position: relative;
   display: flex;
-  column-gap: fluid(20, 10);
-  padding: fluid(24, 15);
+  column-gap: fluid(10, 5);
+  padding: fluid-to-laptop(24, 15);
   height: 100%;
   width: 100%;
   background-color: var(--color-bg-yellow);
 
   &__inner {
-    @include fluid-text(150, 100);
+    @include fluid-text(100, 70);
 
     font-family: var(--font-family-onest);
     font-weight: 600;
@@ -17,6 +17,9 @@
     color: var(--Acc-Bg-second-super-dark);
     min-width: 80px;
     text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     @include mobile-s {
       min-width: 40px;
@@ -42,7 +45,7 @@
 
   &__title {
     text-transform: uppercase;
-    font-size: fluid(28, 17);
+    font-size: fluid(22, 16);
     color: var(--General-Text-main);
 
     @include laptop {
@@ -63,11 +66,16 @@
     font-weight: 400;
     line-height: 120%; /* 24px */
     letter-spacing: -0.2px;
-    max-width: 370px;
-    font-size: fluid(19, 15);
+    max-width: fluid-to-laptop(330, 250);
+    font-size: fluid(15, 13);
+
+    @include laptop{
+      max-width: fluid(300, 220);
+
+    }
 
     @include mobile {
-      max-width: fluid(370, 280);
+      max-width: fluid(370, 260);
     }
   }
 
@@ -75,7 +83,11 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    padding: fluid(20, 18);
+    padding: fluid-to-laptop(18, 16);
+
+    @include laptop{
+      padding: 10px;
+    }
 
     @include mobile {
       padding: fluid(10);
@@ -102,21 +114,6 @@
   --c3: var(--General-Text-main); // сектор 3 (правый нижний)
   --c4: var(--color-bg-yellow); // сектор 4 (правый верхний, всегда жёлтый)
 
-  @include mobile {
-    --size: 25px;
-  }
-
-  @include mobile-s{
-    --size: 22px;
-  }
-  &[data-progress="2"] {
-    --c3: var(--color-light);
-  }
-
-  &[data-progress="3"] {
-    --c2: var(--color-light);
-    --c3: var(--color-light);
-  }
 
   width: var(--size);
   height: var(--size);
@@ -127,10 +124,25 @@
                   var(--c3) 180deg 270deg, // 3
                   var(--c1) 270deg 360deg // 4
   );
-
-
   mask: radial-gradient(circle, transparent 60%, black 61%);
   -webkit-mask: radial-gradient(circle, transparent 28%, black 30%);
+
+  @include mobile {
+    --size: 25px;
+  }
+
+  @include mobile-s {
+    --size: 22px;
+  }
+
+  &[data-progress="2"] {
+    --c3: var(--color-light);
+  }
+
+  &[data-progress="3"] {
+    --c2: var(--color-light);
+    --c3: var(--color-light);
+  }
 }
 
 

@@ -2,9 +2,23 @@
   --selectButtonArrowIconUrl: url(../../assets/images/select/arrow-down_superDark.svg);
   --selectButtonArrowIconSize: #{fluid-to-laptop(24, 20)};
   --selectButtonGapX: #{fluid-to-laptop(6, 4)};
-  --selectButtonPaddingX: #{fluid-to-laptop(12, 8)};
+  --selectButtonPaddingX: #{fluid-to-laptop(18, 16)};
 
   flex-shrink: 0;
+
+  &__label{
+    display: flex;
+    align-items: center;
+    padding: 0 fluid(18,16);
+    background: var(--General-Bg-black);
+    color: var(--General-Text-light);
+    font-size: fluid(23, 18);
+    cursor: default;
+
+    @include mobile{
+      justify-content: center;
+    }
+  }
 
   &__original-control,
   &__button {
@@ -23,8 +37,9 @@
     background-position: calc(100% - var(--selectButtonPaddingX)) 50%;
     background-size: var(--selectButtonArrowIconSize);
     background-repeat: no-repeat;
+    height: fluid-to-laptop(67, 53);
 
-    @include mobile-above{
+    @include mobile-above {
       @include visually-hidden;
     }
 
@@ -60,8 +75,9 @@
     column-gap: var(--selectButtonGapX);
     padding-inline: var(--selectButtonPaddingX);
     transition-duration: var(--transition-duration);
+    font-size: fluid(23, 18);
 
-    @include mobile{
+    @include mobile {
       @include visually-hidden;
     }
 
@@ -90,10 +106,10 @@
     overflow-y: auto;
     overscroll-behavior: none;
     padding: 4px;
-    background-color: var(--General-Text-dark);
+    background-color: var(--color-bg-yellow);
     border: var(--border);
-    border-radius: var(--border-radius-l);
     transition-duration: var(--transition-duration);
+    z-index: +9;
 
     &.is-on-the-left-side {
       left: 0;
@@ -121,7 +137,7 @@
     border: var(--border);
     border-radius: inherit;
 
-    @include hover{
+    @include hover {
       color: var(--color-light);
       border-color: var(--color-light);
     }
@@ -129,13 +145,30 @@
     &.is-selected {
       color: var(--color-light);
 
-      &::after{
+      &::after {
         content: '✓';
       }
     }
 
     &.is-current {
       border-color: var(--color-light);
+    }
+  }
+
+  &.field{
+    background: var(--General-Bg-black);
+  }
+  &.flex {
+    display: flex;
+
+    .select__label,
+    .select__body {
+      flex: 1 1 calc(50% - 20px);
+    }
+
+    @include mobile{
+      flex-direction: column;
+      row-gap: fluid-to-laptop(16, 12);
     }
   }
 }

@@ -8,10 +8,17 @@
     flex-wrap: wrap;
 
     &__item {
-      width: fluid-to-laptop(566, 550);
+      width: fluid-to-laptop(500, 440);
+      height: 125px;
+
+      @include laptop{
+        width: fluid(450, 400);
+        height: 110px;
+      }
 
       @include mobile {
         width: fluid(550, 400);
+        height: 100px;
       }
       @include mobile-s {
         width: fluid(440, 280);

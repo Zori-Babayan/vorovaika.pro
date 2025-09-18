@@ -1,12 +1,12 @@
 import './Select.scss'
-import getIdFromTitle from "@/utils/getIdFromTitle";
-import classNames from "classnames";
+import getIdFromTitle from '@/utils/getIdFromTitle'
+import classNames from 'classnames'
 
 const Select = (props) => {
     const {
         id = getIdFromTitle(props.label),
         label,
-        isLAbelHidden,
+        isLabelHidden = false,
         /**
          * Array<{
          *   value: string
@@ -14,6 +14,7 @@ const Select = (props) => {
          * }>
          */
         options = [],
+        buttonClassName,
     } = props
 
     const IDs = {
@@ -21,28 +22,28 @@ const Select = (props) => {
         label: `${id}-label`,
         dropdown: `${id}-dropdown`,
     }
-    const selectedOptions = options.find(({isSelected}) => isSelected) ?? options[0]
+
+    const selectedOption = options.find(({ isSelected }) => isSelected) ?? options[0]
 
     return (
-        <div className="select" data-js-select="">
+        <div className="select flex" data-js-select="">
             <label
                 className={classNames('select__label', {
-                    'visually-hidden': isLAbelHidden
+                    'visually-hidden': isLabelHidden,
                 })}
                 id={IDs.label}
                 htmlFor={IDs.originalControl}
             >
                 {label}
             </label>
-
             <select
-                className="select__original-control"
+                className={classNames('select__original-control', buttonClassName)}
                 id={IDs.originalControl}
                 tabIndex={-1}
-                defaultValue={selectedOptions.value}
+                defaultValue={selectedOption.value}
                 data-js-select-original-control=""
             >
-                {options.map(({value}, index) => (
+                {options.map(({ value }, index) => (
                     <option value={value} key={index}>
                         {value}
                     </option>
@@ -50,7 +51,7 @@ const Select = (props) => {
             </select>
             <div className="select__body">
                 <div
-                    className="select__button"
+                    className={classNames('select__button', 'field__control')}
                     role="combobox"
                     aria-expanded={false}
                     aria-haspopup="listbox"
@@ -59,7 +60,7 @@ const Select = (props) => {
                     tabIndex={0}
                     data-js-select-button=""
                 >
-                    {selectedOptions.value}
+                    {selectedOption.value}
                 </div>
                 <div
                     className="select__dropdown"
@@ -68,11 +69,11 @@ const Select = (props) => {
                     aria-labelledby={IDs.label}
                     data-js-select-dropdown=""
                 >
-                    {options.map((options, index) => {
+                    {options.map((option, index) => {
                         const {
                             value,
                             isSelected = false,
-                        } = options
+                        } = option
 
                         return (
                             <div

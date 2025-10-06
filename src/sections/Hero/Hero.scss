@@ -18,6 +18,18 @@
     background-repeat: no-repeat;
     background: linear-gradient(0deg, rgba(255, 104, 3, 0.09) 34.6%, rgba(255, 254, 252, 0.21) 76.78%), linear-gradient(180deg, rgba(255, 198, 140, 0.00) 45.82%, rgba(203, 119, 35, 0.17) 60.36%, rgba(65, 38, 11, 0.41) 80.49%), url("../../assets/images/hero/bg.png") lightgray 50% / cover no-repeat;
 
+    &.no-button{
+      padding-top: 0;
+
+      .hero__pano-inner {
+        row-gap: 20px;
+      }
+
+      .hero__description{
+        max-width: 460px;
+      }
+    }
+
     &-inner {
       display: flex;
       flex-direction: column;

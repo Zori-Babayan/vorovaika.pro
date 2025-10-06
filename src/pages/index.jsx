@@ -14,7 +14,12 @@ import Principle from "@/sections/Principle";
 export default function () {
     return (
         <>
-            <Hero/>
+            <Hero
+                title="Aренда манипулятора в Москве и области"
+                subtitle="ваш груз в надежных руках"
+                logoDark="/icon-light.svg"
+                button
+            />
             <Price/>
             <Principle principleItems={[
                 {
@@ -68,12 +73,7 @@ export default function () {
                 }
             ]}/>
             <Blog/>
-            <Informed sectionClassName="orang" deviceItems={[
-                {
-                    title: 'Выбор техники',
-                    description: 'Поможем подобрать лучшее решение под ваши задачи и пожелания',
-                }
-            ]}/>
+            <Informed sectionClassName="orang" />
         </>
     )
 }

@@ -14,7 +14,7 @@
   }
 
   &--list {
-    --column: 4;
+    --column: 3;
     display: grid;
     grid-template-columns: repeat(var(--column), 1fr);
     justify-items: center;
@@ -30,6 +30,10 @@
     @include mobile {
       --column: 1;
     }
+  }
+
+  &--item{
+    max-width: 368px;
   }
 
   /*@include tablet-above {

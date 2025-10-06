@@ -12,7 +12,7 @@ const Blog = () => {
             className="blog"
             title="Блог"
             titleId="blog-title"
-            description="Нескучно о важном и полезном  в сфере применения манипуляторов и аренды"
+            description="Нескучно о важном и полезном в сфере применения манипуляторов и аренды"
             actions={(
                 <Image src="/icon-light.svg" width={56}/>
             )}

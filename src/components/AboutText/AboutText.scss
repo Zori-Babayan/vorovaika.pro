@@ -1,0 +1,60 @@
+.about-text {
+  .section {
+    &__header {
+      @include visually-hidden;
+    }
+
+    &__info {
+      margin: 0 auto;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: row;
+    gap: fluid-to-laptop(72, 65);
+    align-items: center;
+
+    @include tablet {
+      flex-direction: column;
+    }
+  }
+
+  &__info {
+    width: 60%;
+
+    @include tablet {
+      width: 100%;
+    }
+
+    & .info__block {
+      margin-bottom: 24px;
+      &-title{
+        color: var(--General-Text-main);
+        font-weight: 700;
+        &.h2{
+          text-transform: uppercase;
+          margin-bottom: 40px;
+        }
+      }
+      &-description {
+        color: var(--General-Text-main);
+        font-weight: 400;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      row-gap: 16px;
+      padding-left: 35px;
+      list-style-type: disc;
+      align-self: stretch;
+    }
+  }
+
+  &__images {
+    width: 40%;
+  }
+}
+

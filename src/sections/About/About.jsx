@@ -4,6 +4,8 @@ import Callback from "@/components/Callback";
 import Button from "@/components/Button";
 
 const About = () => {
+
+    const callbackText = 'Профессиональные услуги манипулятора в Москве и области по доступным ценам. Подберем подходящую технику и предложим выгодные условия.'
     return (<>
 
             <Section
@@ -66,7 +68,7 @@ const About = () => {
                 </div>
 
             </Section>
-            <Callback/>
+            <Callback description={callbackText}/>
         </>
     )
 }

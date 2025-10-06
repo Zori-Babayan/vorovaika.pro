@@ -1,34 +1,42 @@
 import './Hero.scss';
 import Button from "@/components/Button";
+import classNames from "classnames";
 
-const Hero = () => {
+const Hero = (props) => {
+    const {
+        title,
+        subtitle,
+        button = false,
+        logoDark = "/icon.svg"
+    } = props;
     const titleId = 'hero-title'
     return (
         <section className="hero" aria-labelledby={titleId}>
-            <div className="hero__pano">
+            <div className={classNames('hero__pano', !button && 'no-button')}>
                 <div className="hero__pano-inner container">
                     <img
                         className="hero__play-button-image"
-                        src="/icon-light.svg"
+                        src={logoDark}
                         alt=""
                         width={56}
                         height={56}
                     />
                     <div className="hero__pano-info">
                         <h1 className="hero__title" id={titleId}>
-                            Aренда манипулятора в Москве и области
+                            {title}
                         </h1>
 
                         <div className="hero__description h3">
-                            ваш груз в надежных руках
+                            {subtitle}
                         </div>
                     </div>
-
-                    <Button
-                        className="hero__button"
-                        hasFillIcon
-                        label='Рассчитать стоимость'
-                    />
+                    {button && (
+                        <Button
+                            className="hero__button"
+                            hasFillIcon
+                            label='Рассчитать стоимость'
+                        />
+                    )}
                 </div>
             </div>
         </section>

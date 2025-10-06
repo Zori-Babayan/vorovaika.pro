@@ -1,8 +1,15 @@
 import './Callback.scss'
 import Button from "@/components/Button";
+import classNames from "classnames";
 
 
-const Callback = () => {
+const Callback = (props) => {
+
+    const {
+        description,
+        className,
+        calcButton
+    } = props;
 
     return (
         <section className="callback section container">
@@ -16,8 +23,7 @@ const Callback = () => {
                 />
             </div>
             <div className="callback__description h4">
-                <p>Профессиональные услуги манипулятора в Москве и области по доступным ценам. Подберем подходящую
-                    технику и предложим выгодные условия.</p>
+                <p>{description}</p>
             </div>
             <div className="callback__phone h4">
                 <Button
@@ -27,12 +33,20 @@ const Callback = () => {
                     label='+ 7 903 738-70-00'
                 />
             </div>
-            <div className="callback__button">
+            <div className={classNames(className, 'callback__button', calcButton && 'flex')}>
                 <Button
                     className='price__actions--callback'
                     mode='accent'
                     label='Заказать звонок'
                 />
+
+                {calcButton && (
+                    <Button
+                    className='price__actions--calc'
+                    mode='dark'
+                    label='Рассчитать стоимость'
+                    />
+                )}
             </div>
         </section>
     )

@@ -1,0 +1,39 @@
+.clients {
+
+  &.section{
+    padding-block: fluid(140, 60)
+  }
+
+  .slider__navigation{
+    @include visually-hidden;
+  }
+  .section {
+
+
+    &__title {
+      color: var(--General-Text-main);
+    }
+
+  }
+
+
+  &-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 12px;
+    border: var(--border-xs);
+    background: var(--color-white);
+
+    &__title{
+      color: var(--General-Text-main);
+    }
+
+    img {
+      @include mobile {
+        max-width: 300px;
+      }
+    }
+  }
+}

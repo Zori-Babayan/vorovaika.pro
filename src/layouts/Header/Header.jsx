@@ -21,7 +21,7 @@ const Header = (props) => {
         },
         {
             label: 'Спецпредложения',
-            href: '/Specialoffers',
+            href: '/offers',
         },
         {
             label: 'О компании',

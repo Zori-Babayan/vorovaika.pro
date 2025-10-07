@@ -2,6 +2,7 @@
   background-color: var(--color-white);
   box-shadow: 0 0 0 100vmax var(--color-white);
   clip-path: inset(0 -100vmax);
+
   &.section {
     padding-block: fluid(108, 60);
   }
@@ -44,5 +45,29 @@
     background-color: var(--color-bg-yellow);
     box-shadow: 0 0 0 100vmax var(--color-bg-yellow); /* Растягивает "фон" */
     clip-path: inset(0 -100vmax); /* Обрезает лишнее */
+  }
+
+  &.offers-page {
+    .section__header {
+      align-items: flex-start;
+
+      @include tablet {
+        flex-direction: column;
+        align-items: center;
+        row-gap: 24px;
+      }
+    }
+
+    .section__images {
+
+      @include tablet {
+        width: auto !important;
+      }
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
   }
 }

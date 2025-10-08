@@ -9,6 +9,23 @@
   padding-block: fluid(90, 60);
   margin-block: fluid(90, 60);
 
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1300px;
+    row-gap: 24px;
+    padding-bottom: 0;
+
+    &-title {
+      color: var(--General-Text-main);
+    }
+
+    &-description {
+      text-align: center;
+    }
+  }
+
   &__description {
     font-size: 22px;
     text-align: center;
@@ -24,7 +41,7 @@
     width: 100%;
     max-width: 400px;
 
-    &.flex{
+    &.flex {
       justify-content: center;
       gap: 6px;
       max-width: 800px;

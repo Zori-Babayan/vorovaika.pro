@@ -10,11 +10,14 @@ export const metadata = {
 
 
 export default function () {
+    const bgUrl = "linear-gradient(0deg, rgba(255, 104, 3, .09) 34.6%, rgba(255, 254, 252, .21) 76.78%), linear-gradient(180deg, rgba(255, 198, 140, 0) 45.82%, rgba(203, 119, 35, .17) 60.36%, rgba(65, 38, 11, .41) 80.49%), url(./src/assets/images/hero/bg.png) lightgray 50% / cover no-repeat;"
+
     return (
         <>
             <Hero
                 title="О нас"
                 subtitle="Поднимем ваш груз быстро и надежно"
+                bgUrl={bgUrl}
             />
             <Devices deviceItems={[
                 {

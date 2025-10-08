@@ -6,14 +6,17 @@ const Hero = (props) => {
     const {
         title,
         subtitle,
+        className,
+        bgUrl,
+        blurOn = false,
         button = false,
         logoDark = "/icon.svg"
     } = props;
     const titleId = 'hero-title'
     return (
-        <section className="hero" aria-labelledby={titleId}>
-            <div className={classNames('hero__pano', !button && 'no-button')}>
-                <div className="hero__pano-inner container">
+        <section className={classNames('hero', className)} aria-labelledby={titleId}>
+            <div className={classNames('hero__pano', !button && 'no-button')} style={{background: bgUrl}}>
+                <div className={classNames('hero__pano-inner container', !blurOn && 'blur')}>
                     <img
                         className="hero__play-button-image"
                         src={logoDark}

@@ -1,4 +1,5 @@
 $laptopPlus:   1800px;
+$laptop1600:   1600px;
 $laptop:   1440px;
 $tablet:   1023px;
 $mobile:   767px;
@@ -12,6 +13,17 @@ $mobile-s: 480px;
 
 @mixin laptopPlus {
   @media (width <= $laptopPlus) {
+    @content;
+  }
+}
+@mixin laptop1600-above {
+  @media (width > $laptop1600) {
+    @content;
+  }
+}
+
+@mixin laptop1600 {
+  @media (width <= $laptop1600) {
     @content;
   }
 }

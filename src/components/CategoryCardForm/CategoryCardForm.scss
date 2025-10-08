@@ -1,0 +1,71 @@
+.category-card__form {
+  justify-content: flex-start !important;
+
+  @include hover {
+    transform: none;
+    height: 100%;
+    color: var(--General-Text-main);
+    background-color: var(--color-white);
+
+    @include mobile {
+      height: 860px;
+    }
+
+    .category-card__mass,
+    .category-card__mass--number {
+      color: var(--General-Text-main);
+    }
+  }
+
+  & form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
+
+  &-cell {
+    & .field__label {
+      @include visually-hidden;
+    }
+
+    & .field__control {
+      border: var(--border);
+
+      &::placeholder {
+        font-size: fluid(18, 16);
+      }
+    }
+  }
+
+  .category-card {
+    &__image {
+      filter: grayscale(1);
+      height: fluid(330, 250);
+    }
+
+    &__mass {
+      display: flex;
+      column-gap: 10px;
+
+      &--string {
+        margin-top: 10px;
+
+        &::after {
+          @include visually-hidden;
+        }
+      }
+    }
+  }
+
+  &-actions {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
+
+  &-agreement {
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+  }
+}

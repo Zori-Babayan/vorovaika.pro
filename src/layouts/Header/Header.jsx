@@ -13,7 +13,7 @@ const Header = (props) => {
     const menuItems = [
         {
             label: 'Манипуляторы',
-            href: '/Manipulators',
+            href: '/technics',
         },
         {
             label: 'Услуги и цены',

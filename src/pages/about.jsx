@@ -11,7 +11,56 @@ export const metadata = {
 
 export default function () {
     const bgUrl = "linear-gradient(0deg, rgba(255, 104, 3, .09) 34.6%, rgba(255, 254, 252, .21) 76.78%), linear-gradient(180deg, rgba(255, 198, 140, 0) 45.82%, rgba(203, 119, 35, .17) 60.36%, rgba(65, 38, 11, .41) 80.49%), url(./src/assets/images/hero/bg.png) lightgray 50% / cover no-repeat;"
+    const clientsItems = [
+        {
+            title: 'Индиго-м',
+            image: '/src/assets/images/clients/1.png',
+        },
+        {
+            title: 'Петрович',
+            image: '/src/assets/images/clients/2.png',
+        },
+        {
+            title: 'стройка+',
+            image: '/src/assets/images/clients/3.png',
+        },
+        {
+            title: 'Мегастрой',
+            image: '/src/assets/images/clients/4.png',
+        },
+        {
+            title: 'МскСервис Строй',
+            image: '/src/assets/images/clients/5.png',
+        },
+        {
+            title: 'Постфактум',
+            image: '/src/assets/images/clients/6.png',
+        },
+    ]
 
+    const clientsSliderParams = {
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        allowTouchMove: true,
+        loop: true,
+        breakpoints: {
+            400: {
+                slidesPerView: 1
+            },
+            600: {
+                slidesPerView: 3
+            },
+            1022: {
+                slidesPerView: 4
+            },
+            1080: {
+                slidesPerView: 5
+            },
+            1400: {
+                slidesPerView: 6
+            }
+        }
+    }
     return (
         <>
             <Hero
@@ -35,7 +84,7 @@ export default function () {
             ]}/>
             <AboutText title="О компании"/>
 
-            <Clients title="Клиенты"/>
+            <Clients title="Клиенты" sliderParams={clientsSliderParams} sliderItems={clientsItems}/>
             <Informed sectionClassName="orang"/>
         </>
     )

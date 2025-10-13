@@ -1,6 +1,8 @@
 import Hero from "@/sections/Hero";
 import Technics from "@/components/Technics";
 import Callback from "@/components/Callback";
+import Slider from "@/components/Slider";
+import Section from "@/layouts/Section";
 
 export const metadata = {
     title: 'Манипуляторы',
@@ -17,6 +19,52 @@ export default function () {
                 "Мы не просто предоставляем технику, а берем на себя решение ваших задач. Наши условия прозрачны, цены — конкурентные, а подход — индивидуальный. Парк регулярно обновляется, чтобы соответствовать требованиям современного строительства и обеспечивать максимальную надежность в работе."
         }
     ]
+
+    const ourWork = [
+        {
+            title: '',
+            image: '/src/assets/images/technics/image1.png',
+        },
+        {
+            title: '',
+            image: '/src/assets/images/technics/image2.png',
+        },
+        {
+            title: '',
+            image: '/src/assets/images/technics/image3.png',
+        },
+        {
+            title: '',
+            image: '/src/assets/images/technics/image1.png',
+        },
+        {
+            title: '',
+            image: '/src/assets/images/technics/image2.png',
+        },
+        {
+            title: '',
+            image: '/src/assets/images/technics/image3.png',
+        },
+
+    ]
+    const ourWorkSliderParams = {
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        spaceBetween: 10,
+        allowTouchMove: true,
+        loop: true,
+        breakpoints: {
+            400: {
+                slidesPerView: 1
+            },
+            600: {
+                slidesPerView: 2
+            },
+            1400: {
+                slidesPerView: 3
+            }
+        }
+    }
     return (
         <>
             <Hero
@@ -29,6 +77,21 @@ export default function () {
             />
             <Technics/>
             <Callback description={callbackText} introSection={introSection}/>
+
+            <Section
+                className="technics__ourWorks ourWorks"
+                title='Наша техника в работе'
+                titleId="ourWorks-title"
+            >
+                <Slider sliderParams={ourWorkSliderParams}>
+                    {ourWork.map(({image}, index) => (
+                        <div className="ourWorks-card" key={index}>
+                            <img className="ourWorks-card__logo" src={image} alt=""/>
+                        </div>
+                    ))}
+                </Slider>
+            </Section>
+
         </>
     )
 }

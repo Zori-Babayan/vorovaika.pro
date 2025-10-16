@@ -17,7 +17,7 @@ const Header = (props) => {
         },
         {
             label: 'Услуги и цены',
-            href: '/Services-prices',
+            href: '/services',
         },
         {
             label: 'Спецпредложения',
@@ -29,7 +29,7 @@ const Header = (props) => {
         },
         {
             label: 'Контакты',
-            href: '/contact',
+            href: '/contacts',
         },
     ]
 

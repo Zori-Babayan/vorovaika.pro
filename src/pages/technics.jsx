@@ -72,7 +72,6 @@ export default function () {
                 subtitle="Выбор манипулятора под ваши задачи"
                 className="technics"
                 bgUrl={bgUrl}
-                blurOn
                 button
             />
             <Technics/>

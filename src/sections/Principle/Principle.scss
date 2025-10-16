@@ -1,5 +1,11 @@
 .principle {
-  row-gap: 0 !important;
+  & .section__header {
+    justify-content: center;
+  }
+
+  & .section__title {
+    color: var(--General-Text-main);
+  }
 
   & .grid {
     gap: 1px;
@@ -11,7 +17,7 @@
       width: fluid-to-laptop(500, 440);
       height: 125px;
 
-      @include laptop{
+      @include laptop {
         width: fluid(450, 400);
         height: 110px;
       }
@@ -30,5 +36,85 @@
     background-color: var(--color-bg-yellow);
     box-shadow: 0 0 0 100vmax var(--color-bg-yellow); /* Растягивает "фон" */
     clip-path: inset(0 -100vmax); /* Обрезает лишнее */
+  }
+
+
+  &.progress-six {
+    & .principle-card__body {
+      justify-content: space-around;
+    }
+
+    & .principle-card__title {
+      line-height: 110%; /* 31.9px */
+      font-size: fluid-to-laptop(22, 16);
+
+      @include mobile-s{
+        font-size: 15px;
+      }
+    }
+
+    & .circle-quarters {
+      --size: 32px;
+      --c1: var(--color-bg-yellow); // сектор 1
+      --c2: var(--General-Text-main); // сектор 2
+      --c3: var(--General-Text-main); // сектор 3
+      --c4: var(--General-Text-main); // сектор 4 (левый верхний, всегда жёлтый)
+      --c5: var(--General-Text-main); // сектор 5
+      --c6: var(--General-Text-main); // сектор 6
+      --c7: var(--color-light); // сектор 7
+
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: conic-gradient(
+                      var(--c1) 0deg 90deg, // 1 (90° - сохранен)
+                      var(--c2) 90deg 128.57deg, // 2 (38.57°)
+                      var(--c3) 128.57deg 167.14deg, // 3 (38.57°)
+                      var(--c4) 167.14deg 205.71deg, // 4 (38.57°)
+                      var(--c5) 205.71deg 244.28deg, // 5 (38.57°)
+                      var(--c6) 244.28deg 282.85deg, // 6 (38.57°)
+                      var(--c7) 282.85deg 360deg // 7 (77.15°)
+      );
+      mask: radial-gradient(circle, transparent 60%, black 61%);
+      -webkit-mask: radial-gradient(circle, transparent 28%, black 30%);
+
+      @include mobile {
+        --size: 25px;
+      }
+
+      @include mobile-s {
+        --size: 22px;
+      }
+
+      &[data-progress="2"] {
+        --c6: var(--color-light);
+      }
+
+      &[data-progress="3"] {
+        --c6: var(--color-light);
+        --c5: var(--color-light);
+      }
+
+      &[data-progress="4"] {
+        --c6: var(--color-light);
+        --c5: var(--color-light);
+        --c4: var(--color-light);
+      }
+
+      &[data-progress="5"] {
+        --c6: var(--color-light);
+        --c5: var(--color-light);
+        --c4: var(--color-light);
+        --c3: var(--color-light);
+      }
+
+      &[data-progress="6"] {
+        --c6: var(--color-light);
+        --c5: var(--color-light);
+        --c4: var(--color-light);
+        --c3: var(--color-light);
+        --c2: var(--color-light);
+      }
+    }
   }
 }

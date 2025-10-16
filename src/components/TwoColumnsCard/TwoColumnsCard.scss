@@ -69,7 +69,7 @@
 
     @include mobile-s {
       width: 80%;
-      padding:20px fluid(20, 5) ;
+      padding: 20px fluid(20, 5);
     }
   }
 
@@ -78,11 +78,9 @@
     background-color: var(--color-bg-kozmos);
 
     .two-columns-card {
-      &__title {
-        color: var(--General-Text-dark-main);
-      }
-
-      &__list {
+      &__title,
+      &__list,
+      &__description {
         color: var(--General-Text-dark-main);
       }
     }

@@ -10,6 +10,7 @@ import Special from "@/sections/Special";
 import Blog from "@/sections/Blog";
 import Informed from "@/sections/Informed";
 import Principle from "@/sections/Principle";
+import Section from "@/layouts/Section";
 
 export default function () {
     return (
@@ -19,26 +20,34 @@ export default function () {
                 subtitle="ваш груз в надежных руках"
                 bgUrl="linear-gradient(0deg, rgba(255, 104, 3, 0.09) 34.6%, rgba(255, 254, 252, 0.21) 76.78%), linear-gradient(180deg, rgba(255, 198, 140, 0.00) 45.82%, rgba(203, 119, 35, 0.17) 60.36%, rgba(65, 38, 11, 0.41) 80.49%), url('../src/assets/images/hero/bg.png') lightgray 50% / cover no-repeat;"
                 logoDark="/icon-light.svg"
+                blurOn
                 button
             />
             <Price/>
-            <Principle principleItems={[
-                {
-                    index: 1,
-                    title: 'Выбор техники',
-                    description: 'Поможем подобрать лучшее решение под ваши задачи и пожелания',
-                },
-                {
-                    index: 2,
-                    title: 'оформление',
-                    description: 'Оперативно подберем и оформим договор со страховкой по вашей заявке',
-                },
-                {
-                    index: 3,
-                    title: 'Техника у вас',
-                    description: 'Опытный водитель приедет по адресу на выбранном манипуляторе',
-                }
-            ]}/>
+            <Section
+                className="principle"
+                title="принцип работы"
+                titleId="principle-title"
+            >
+                <Principle principleItems={[
+                    {
+                        index: 1,
+                        title: 'Выбор техники',
+                        description: 'Поможем подобрать лучшее решение под ваши задачи и пожелания',
+                    },
+                    {
+                        index: 2,
+                        title: 'оформление',
+                        description: 'Оперативно подберем и оформим договор со страховкой по вашей заявке',
+                    },
+                    {
+                        index: 3,
+                        title: 'Техника у вас',
+                        description: 'Опытный водитель приедет по адресу на выбранном манипуляторе',
+                    }
+                ]}/>
+
+            </Section>
             <About/>
             <Calc/>
             <Devices sectionClassName="yellow" deviceItems={[

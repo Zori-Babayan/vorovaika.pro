@@ -12,24 +12,25 @@ const Section = (props) => {
         actions,
         images = [],
         isActionsHiddenOnMobile = false,
+        bgUrl,
         children,
     } = props;
     return (<section
         className={classNames(className, 'section container')}
         aria-labelledby={titleId}
+        style={{background: bgUrl}}
     >
         <header className="section__header">
             <div className="section__info">
                 <h2 className="section__title h2" id={titleId}>
                     {title}
                 </h2>
-                {description &&
+                {(description || subtitle) &&
                     <div className="section__description h4">
-                        <p>{description}</p>
+                        {description && <p>{description}</p>}
                         {subtitle && <div className="section__subtitle h5">
                             <p>{subtitle}</p>
-                        </div>
-                        }
+                        </div>}
                     </div>
                 }
             </div>

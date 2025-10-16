@@ -74,6 +74,7 @@
     color: var(--General-Text-main);
   }
 
+  &.services,
   &.technics {
 
     .hero__pano {
@@ -83,6 +84,10 @@
     .hero__description {
       color: var(--General-Text-dark-main);
     }
+  }
+
+  &.services{
+    padding-bottom: 0;
   }
 
 }
